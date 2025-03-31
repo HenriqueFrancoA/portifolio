@@ -1,9 +1,16 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-const SkillBar = ({ name, percentage, color, delay = 0 }) => {
+interface SkillBarProps {
+  name: string;
+  percentage: number;
+  color: string;
+  delay?: number;
+}
+
+const SkillBar = ({ name, percentage, color, delay = 0 }: SkillBarProps) => {
   const [width, setWidth] = useState(0);
-  const barRef = useRef(null);
+  const barRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
