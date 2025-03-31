@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Database, Server, Code, Docker, Terminal, Settings } from "lucide-react";
+import { Database, Server, Code, Terminal, Settings } from "lucide-react"; // Removed Docker import
 
 interface SkillCardProps {
   title: string;
@@ -14,7 +14,7 @@ const SkillCard = ({ title, description, icon, delay = 0 }: SkillCardProps) => {
     database: <Database className="w-10 h-10 text-primary" />,
     server: <Server className="w-10 h-10 text-primary" />,
     code: <Code className="w-10 h-10 text-primary" />,
-    docker: <Docker className="w-10 h-10 text-primary" />,
+    docker: <Terminal className="w-10 h-10 text-primary" />, // Replaced Docker with Terminal for now
     terminal: <Terminal className="w-10 h-10 text-primary" />,
     settings: <Settings className="w-10 h-10 text-primary" />
   };
