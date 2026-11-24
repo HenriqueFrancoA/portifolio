@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { useIsMobile } from '@/hooks/use-mobile';
 
@@ -8,52 +7,65 @@ interface TerminalProps {
   startDelay?: number;
 }
 
-const Terminal = ({ commands, typingSpeed = 50, startDelay = 500 }: TerminalProps) => {
+const Terminal = ({ commands, typingSpeed = 1, startDelay = 50 }: TerminalProps) => {
   const [displayedLines, setDisplayedLines] = useState<string[]>([]);
   const [currentLine, setCurrentLine] = useState('');
   const [lineIndex, setLineIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [showCursor, setShowCursor] = useState(true);
-  const [isTyping, setIsTyping] = useState(false);
-  
+
   const isMobile = useIsMobile();
 
-  useEffect(() => {
-    if (isTyping) return;
-    
-    const timer = setTimeout(() => {
-      setIsTyping(true);
-      typeText();
-    }, startDelay);
-    
-    return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
+  // Função para digitar o texto
   const typeText = () => {
-    if (lineIndex >= commands.length) return;
-    
+    if (lineIndex >= commands.length) {
+      return; // Para quando todas as linhas forem exibidas
+    }
+
     const line = commands[lineIndex];
-    
+
     if (charIndex < line.length) {
-      setCurrentLine(prev => prev + line[charIndex]);
-      setCharIndex(charIndex + 1);
-      setTimeout(typeText, typingSpeed + Math.random() * 20);
+      // Adiciona o próximo caractere à linha atual
+      setCurrentLine(line.substring(0, charIndex + 1));
+      setCharIndex(prev => prev + 1);
     } else {
-      setDisplayedLines([...displayedLines, currentLine]);
+      // Finaliza a linha atual e passa para a próxima
+      setDisplayedLines(prev => [...prev, line]);
       setCurrentLine('');
       setCharIndex(0);
-      setLineIndex(lineIndex + 1);
-      
-      setTimeout(typeText, typingSpeed * 5);
+      setLineIndex(prev => prev + 1);
     }
   };
 
+  // Inicia o processo de digitação após o startDelay
+  useEffect(() => {
+    let typingInterval: NodeJS.Timeout;
+
+    const startTyping = () => {
+      // Inicia a digitação com um intervalo
+      typingInterval = setInterval(() => {
+        typeText();
+      }, typingSpeed + Math.random() * 10);
+    };
+
+    // Aguarda o startDelay antes de começar
+    const delayTimer = setTimeout(() => {
+      startTyping();
+    }, startDelay);
+
+    // Limpeza
+    return () => {
+      clearTimeout(delayTimer);
+      clearInterval(typingInterval);
+    };
+  }, [lineIndex, charIndex, typingSpeed, startDelay, commands]); // Dependências para reagir a mudanças
+
+  // Controla o piscar do cursor
   useEffect(() => {
     const cursorInterval = setInterval(() => {
       setShowCursor(prev => !prev);
     }, 500);
-    
+
     return () => clearInterval(cursorInterval);
   }, []);
 
@@ -70,15 +82,22 @@ const Terminal = ({ commands, typingSpeed = 50, startDelay = 500 }: TerminalProp
       <div className="p-4 bg-idea-dark overflow-hidden terminal-output">
         <div className="text-green-500">$ ./start-portfolio.sh</div>
         {displayedLines.map((line, index) => (
-          <div key={index} className={`${line.includes('class') || line.includes('@') ? 'text-idea-orange' : line.includes('String') || line.includes('import') ? 'text-idea-blue' : line.includes('//') ? 'text-idea-green' : 'text-white'}`}>
+          <div
+            key={index}
+            className={`${line.includes('class') || line.includes('@') ? 'text-idea-orange' : line.includes('String') || line.includes('import') ? 'text-idea-blue' : line.includes('//') ? 'text-idea-green' : 'text-white'}`}
+          >
             {line}
           </div>
         ))}
         <div className="flex">
-          <span className={`${currentLine.includes('class') || currentLine.includes('@') ? 'text-idea-orange' : currentLine.includes('String') || currentLine.includes('import') ? 'text-idea-blue' : currentLine.includes('//') ? 'text-idea-green' : 'text-white'}`}>
+          <span
+            className={`${currentLine.includes('class') || currentLine.includes('@') ? 'text-idea-orange' : currentLine.includes('String') || currentLine.includes('import') ? 'text-idea-blue' : currentLine.includes('//') ? 'text-idea-green' : 'text-white'}`}
+          >
             {currentLine}
           </span>
-          <span className={`w-2 h-5 bg-white inline-block ml-1 ${showCursor ? 'opacity-100' : 'opacity-0'} animate-terminal-cursor`}></span>
+          <span
+            className={`w-2 h-5 bg-white inline-block ml-1 ${showCursor ? 'opacity-100' : 'opacity-0'} animate-terminal-cursor`}
+          ></span>
         </div>
       </div>
     </div>

@@ -1,9 +1,9 @@
 
-import { useState } from 'react';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Github, Link } from 'lucide-react';
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArrowRight, Github } from 'lucide-react';
+import { useState } from 'react';
 
 interface ProjectCardProps {
   title: string;
@@ -28,17 +28,17 @@ const ProjectCard = ({
 
   return (
     <div className={`animate-fade-in opacity-0`} style={{ animationDelay: `${delay}ms`, animationFillMode: 'forwards' }}>
-      <Card 
+      <Card
         className="h-full transition-all duration-300 overflow-hidden border-muted hover:border-primary"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
         {image && (
           <div className="relative overflow-hidden w-full h-48">
-            <img 
-              src={image} 
-              alt={title} 
-              className={`w-full h-full object-cover transition-transform duration-500 ${isHovered ? 'scale-110' : 'scale-100'}`} 
+            <img
+              src={image}
+              alt={title}
+              className={`w-full h-full object-cover transition-transform duration-500 ${isHovered ? 'scale-110' : 'scale-100'}`}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
           </div>
