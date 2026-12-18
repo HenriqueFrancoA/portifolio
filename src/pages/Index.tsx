@@ -166,6 +166,14 @@ const Index = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <ProjectCard
+              title="Bruxinha da Sorte"
+              description="Jogo mobile de caça-níquel de Halloween à moda antiga, com bônus coletor animado e anúncios premiados. Publicado na Google Play."
+              technologies={["Unity", "C#", "Android", "Unity LevelPlay", "Pixel Art"]}
+              image={`${import.meta.env.BASE_URL}bruxinha/feature.png`}
+              liveLink="https://play.google.com/store/apps/details?id=br.com.henrique.bruxinha"
+              delay={50}
+            />
+            <ProjectCard
               title="Microservices E-commerce"
               description="Arquitetura de microsserviços para uma livraria online."
               technologies={["Java", "Spring Boot", "Spring Security", "Kafka", "Docker"]}
